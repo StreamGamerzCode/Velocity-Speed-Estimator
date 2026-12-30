@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),v=$('video'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const temp=document.createElement('canvas'),buffer=temp.getContext('2d');
 const names={2:'Car',3:'Motorcycle',5:'Bus',7:'Truck'};
-let mode='',url,version=0,job=0,tracks=[],records=[],serial=0,running=false,worker,ready,resolve,reject,frameTime=-1,origin=0;
+let mode='',url,version=0,job=0,tracks=[],records=[],serial=0,running=false,worker,ready,resolve,reject,frameTime=-1,origin=0,refresh;
 const msg=t=>$('message').textContent=t;
 const state=t=>$('state').textContent=t;
 const gate=k=>Number($(k).value)/100;
@@ -80,7 +80,9 @@ function draw(){
 }
 function request(data){
  return new Promise((yes,no)=>{
-  const timer=setTimeout(()=>no(Error('Detection timed out')),data?30000:240000);
+  let timer;
+  refresh=()=>{clearTimeout(timer);timer=setTimeout(()=>no(Error('Detection timed out')),data?30000:240000)};
+  refresh();
   resolve=r=>{clearTimeout(timer);yes(r)};reject=e=>{clearTimeout(timer);no(e)};
   worker.postMessage(data,data?[data]:[]);
  });
@@ -89,7 +91,7 @@ async function init(){
  if(!worker){
   worker=new Worker('detect.js');
   worker.onmessage=e=>{
-   if(e.data.progress)return msg(e.data.progress);
+   if(e.data.progress){refresh();return msg(e.data.progress)}
    e.data.error?reject(Error(e.data.error)):resolve(e.data);
   };
   worker.onerror=()=>reject(Error('Could not load detector'));
