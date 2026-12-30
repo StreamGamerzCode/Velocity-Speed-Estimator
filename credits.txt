@@ -1,0 +1,9 @@
+Velocity
+Browser adaptation of the supplied YOLO11 vehicle speed estimation project (CV Orbit tutorial). The browser uses a motion and overlap tracker, not the Python ByteTrack backend. All application source is available directly in index.html, style.css, app.js and detect.js.
+Ultralytics YOLO11s, AGPL-3.0. https://github.com/ultralytics/ultralytics/tree/v8.4.116
+Export with: yolo export model=yolo11s.pt format=onnx imgsz=448 opset=17 simplify=False
+Join model-a.bin and model-b.bin in order to obtain the ONNX file.
+Application code provided under AGPL-3.0. See AGPL.txt.
+ONNX Runtime Web 1.22.0 (Microsoft), MIT. See ONNX-LICENSE.txt.
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+No video, camera frames or measurement logs are sent to the server by this application.

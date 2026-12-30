@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velocity · Vehicle speed estimator</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="brand"><svg viewBox="0 0 44 34" width="41" fill="currentColor"><path d="M0 3h10l8 17L30 3h11L19 33h-5zM15 3h10l-6 9z"/></svg>Velocity</div><span class="tag">YOLO11s &nbsp; / &nbsp; ON-DEVICE</span></header>
+<main><h1>Vehicle speed estimator</h1><p>Choose a source and measure traffic between two road markers.</p>
+<div class="grid"><section>
+<div class="bar"><b id="name">Road view</b><span id="state" role="status">Standby</span></div>
+<div id="screen">
+<canvas width="1280" height="720" aria-label="Road preview with two draggable measurement lines"></canvas>
+<div id="start">
+<svg viewBox="0 0 90 60" width="76" fill="none" stroke="currentColor" stroke-width="4"><path d="M10 52a36 36 0 1 1 70 0M45 43l22-21M19 43h6m-1-16 5 4m16-17v7m20 22h6"/><circle cx="45" cy="43" r="5"/></svg>
+<h2>Choose your input</h2><div class="actions"><button id="cam"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>Live camera</button>
+<button id="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6"/></svg>Upload video</button></div></div>
+</div>
+<input type="file" id="file" accept="video/*" hidden><video id="video" playsinline muted hidden></video>
+<div id="controls" hidden><button id="run">Start detection</button><button id="stop">Change source</button><span id="clock"></span></div>
+<p id="message" role="status">Your footage stays in this browser. No audio is captured.</p>
+</section>
+<aside><section><div class="bar"><b>Calibration</b><button id="reset">Reset</button></div>
+<div class="pad"><label>Distance along road (metres)<input id="distance" type="number" min=".1" max="10000" value="8" step="any"></label>
+<label>Traffic direction<select id="axis"><option value="y">Up / down</option><option value="x">Left / right</option></select></label>
+<label>Gate A <output id="av"></output><input id="a" type="range" min="1" max="99" step=".1" value="45"></label>
+<label>Gate B <output id="bv"></output><input id="b" type="range" min="1" max="99" step=".1" value="52.9"></label>
+<p>Keep the camera stationary. Drag each line onto a road marker and enter the measured gap. The default 8 m is assumed.</p></div></section></aside></div>
+<div id="stats"><section>Last speed<strong id="last">—</strong>km/h</section><section>Average speed<strong id="avg">—</strong>km/h</section><section>Vehicles measured<strong id="count">0</strong>crossings</section></div>
+<section><div class="bar"><b>Crossing log</b><button id="save" disabled>Export CSV</button></div>
+<div id="log"><p id="empty">A reading appears once a tracked vehicle crosses both lines.</p></div></section>
+<footer>Estimated average speed = distance ÷ crossing time × 3.6. Tracking errors and perspective can affect results. For demonstration only. <a href="credits.txt">Model &amp; software</a></footer></main></body></html>
