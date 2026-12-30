@@ -6,11 +6,19 @@ const canvas=new OffscreenCanvas(size,size), ctx=canvas.getContext('2d',{willRea
 const tensor=new ort.Tensor('float32',new Float32Array(3*area),[1,3,size,size]);
 let net;
 async function load(){
+ let received=0;
  const parts=await Promise.all(['a','b'].map(async k=>{
   const res=await fetch('model-'+k+'.bin');
   if(!res.ok)throw Error('Model download failed');
-  return res.arrayBuffer();
+  const reader=res.body.getReader(),chunks=[];
+  while(true){
+   const {done,value}=await reader.read();if(done)break;
+   received+=value.length;chunks.push(value);
+   postMessage({progress:'Downloading vehicle model · '+(received/1e6).toFixed(1)+' / 37.9 MB'});
+  }
+  return new Blob(chunks);
  }));
+ postMessage({progress:'Starting the detector · loading 11 MB runtime…'});
  net=await ort.InferenceSession.create(await new Blob(parts).arrayBuffer(),{executionProviders:['wasm']});
 }
 function overlap(a,b){

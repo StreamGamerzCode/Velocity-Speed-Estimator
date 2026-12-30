@@ -80,7 +80,7 @@ function draw(){
 }
 function request(data){
  return new Promise((yes,no)=>{
-  const timer=setTimeout(()=>no(Error('Detection timed out')),60000);
+  const timer=setTimeout(()=>no(Error('Detection timed out')),data?30000:240000);
   resolve=r=>{clearTimeout(timer);yes(r)};reject=e=>{clearTimeout(timer);no(e)};
   worker.postMessage(data,data?[data]:[]);
  });
@@ -88,7 +88,10 @@ function request(data){
 async function init(){
  if(!worker){
   worker=new Worker('detect.js');
-  worker.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data);
+  worker.onmessage=e=>{
+   if(e.data.progress)return msg(e.data.progress);
+   e.data.error?reject(Error(e.data.error)):resolve(e.data);
+  };
   worker.onerror=()=>reject(Error('Could not load detector'));
   ready=request(null);
  }
